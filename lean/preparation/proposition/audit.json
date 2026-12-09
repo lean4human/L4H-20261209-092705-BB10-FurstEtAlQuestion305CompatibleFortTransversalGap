@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty vertex set is allowed by the encoding but has no nonempty fort. The empty transversal then prevents a strict gap.",
+      "clause": "finite-simple-graph",
+      "conclusion": "Any one graph with a suitable collection suffices. Relabeling a finite vertex set by Fin n preserves the pattern, nullities, forts and transversal sizes.",
+      "definitions": "Fintype ensures a finite vertex set and SimpleGraph supplies symmetric, irreflexive adjacency, the simple graph structure used throughout the paper.",
+      "dependencies": "The graph convention is specified on page 3 in §2 and the existential is recalled on page 14. Lean uses Fintype and SimpleGraph.",
+      "hypotheses": "The graph needs only finite simple adjacency. Its vertices may be isolated and its components may be disconnected.",
+      "nonvacuity": "The existential domain includes every finite simple graph. The independent upstream witness uses the seventeen vertices in Fin 7 ⊕ Fin 10.",
+      "quantifiers": "The target existentially chooses the vertex type, its finite enumeration, the simple graph and a single collection on that graph before testing any matrix.",
+      "scope_and_credit": "The existence question is attributed to Furst, Hutchens, Mitchell and Zhang through Question 3.05 as cited in the preprint. The graph type adds no special family restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An off-diagonal entry of a nonedge must be zero and an edge requires both ordered entries to be nonzero. Isolated vertices retain free diagonal entries.",
+      "clause": "real-exact-pattern",
+      "conclusion": "The nullity comparison ranges over the entire CSym(G) of §2, including matrices whose opposite nonzero entries have unequal values.",
+      "definitions": "HasGraphPattern matches nonzero off-diagonal entries to adjacency by an equivalence. Undirected adjacency makes the support symmetric and permits different values in reversed positions.",
+      "dependencies": "Section 2, page 3 defines combinatorial symmetry and CSym(G). The Lean predicate expands to the same support condition over ℝ.",
+      "hypotheses": "The entries are real and indexed by the same vertex set in rows and columns. The condition i ≠ j leaves every diagonal entry arbitrary.",
+      "nonvacuity": "For every finite simple G, the real adjacency matrix with one on edges and zero elsewhere satisfies HasGraphPattern.",
+      "quantifiers": "For each real matrix A the pattern predicate checks every ordered pair of distinct vertices in the chosen graph.",
+      "scope_and_credit": "The chosen coefficient field and support are those of N(G) in the source. The binary kernel only supplies the fort collection in the later TrureTuring witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An outside vertex can have zero or at least two neighbors in F. The full vertex set is a fort whenever the vertex set is nonempty.",
+      "clause": "fort-membership",
+      "conclusion": "Every chosen member is one of the graph's forts in Definition 2.1, which is the required ground family for T(G).",
+      "definitions": "The witnesses y of y ∈ F and G.Adj x y form exactly the open neighborhood intersection with F. Denying a unique witness is equivalent to its cardinality differing from one.",
+      "dependencies": "Definition 2.1 on page 3 uses open neighborhoods. A finite vertex set makes the unique-existence test equivalent to the finite cardinality test.",
+      "hypotheses": "Each member must contain at least one vertex. The neighbor-count restriction is conditional on x lying outside that member.",
+      "nonvacuity": "On a nonempty graph the full vertex set supplies an admissible fort, and all the chosen forts can be hit by taking the full vertex set.",
+      "quantifiers": "The target checks IsFort for every F in the chosen collection, and within IsFort tests every vertex x outside F.",
+      "scope_and_credit": "The displayed fort definition is the one used in the cited preprint. No minimality or disjointness condition is imposed on the members.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The elimination obligation has no input for disjoint or identical pairs. A singleton collection of a fort is compatible. For the empty collection the strict gap is impossible because the empty set hits it.",
+      "clause": "compatibility",
+      "conclusion": "The axiom ensures ordinary compatibility of C, the condition in the maximum defining T(G) in equation (2.3).",
+      "definitions": "The conjunction y ≠ x and y ∈ F₁ or y ∈ F₂, with the latter disjunction grouped, expresses inclusion in the union after deleting x.",
+      "dependencies": "Definition 2.6(3) on page 5 and the paragraph after it identify the stated elimination axiom with compatibility. Equation (2.3) uses that axiom.",
+      "hypotheses": "Both initial sets are members of C, are distinct, and contain x. The eliminating member must belong to C and hence is itself a nonempty fort.",
+      "nonvacuity": "When G is nonempty the singleton collection consisting of the full vertex set meets the compatibility and fort requirements.",
+      "quantifiers": "For every ordered pair of distinct chosen forts and each of their common vertices, the target asks for an eliminating member of the same collection.",
+      "scope_and_credit": "The source defines T(G) via ordinary compatibility. Strong compatibility and real matroid representability belong to the separate analysis surrounding Corollary 5.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set hits every collection of nonempty forts. For an empty collection every H is a transversal, including the empty H of size zero.",
+      "clause": "transversal",
+      "conclusion": "Quantifying over every transversal compares nullity with the smallest transversal size, since that size is attained for finite vertices.",
+      "definitions": "A vertex belonging to H and F exists exactly when their intersection is nonempty. H.card is the cardinality of that transversal.",
+      "dependencies": "The definition of τ at the end of page 3 minimizes the cardinality of subsets intersecting every member. Finset gives exactly those subsets.",
+      "hypotheses": "The same family C is used for each H, and H must meet all its members simultaneously for the implication to apply.",
+      "nonvacuity": "A transversal always exists, since the full vertex set intersects every nonempty member. There are finitely many choices for H.",
+      "quantifiers": "For each finite subset H considered in the final universal, the hypothesis demands a common vertex for every member F of C.",
+      "scope_and_credit": "This condition uses the transversal number of the one compatible collection in the source. The zero forcing number instead takes the transversal of the entire fort family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equality the strict comparison fails. At dim ker A = 0 it still demands |H| > 0. An empty graph or empty collection cannot supply the witness.",
+      "clause": "strict-nullity-gap",
+      "conclusion": "The target asserts dimℝ ker A < |H|. An attaining A and a minimum-cardinality H give N(G) < τ(C) ≤ T(G). Conversely a maximizing C for T(G) gives the universal strict comparison.",
+      "definitions": "LinearMap.ker A.mulVecLin is the vector space of real column vectors annihilated by A. Module.finrank ℝ measures its real dimension.",
+      "dependencies": "Section 2 defines N on page 3 and T in equation (2.3) on page 6. The paragraph after Corollary 5.8 asks about the strict inequality on page 14.",
+      "hypotheses": "The matrix must have exact graph support and H must meet every member of the compatible fort family established above.",
+      "nonvacuity": "The real adjacency matrix ensures the set of nullity values is nonempty, and rank-nullity bounds it by |V|. The full vertex set is a transversal and the extrema over the finite families of subsets are attained.",
+      "quantifiers": "The same G and C must work for all admissible real matrices A and all transversals H. Both universals are inside the existential over C.",
+      "scope_and_credit": "The existence question is attributed to Question 3.05 of Furst, Hutchens, Mitchell and Zhang in the fixed preprint. The pinned TrureTuring result establishes a seventeen-vertex witness for that same strict direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45b3340041e35a3098aa33f2f84bdc9844549433fd6b66b95e11c246e6f29d7d",
+  "repository": "lean4human/L4H-20261209-092705-BB10-FurstEtAlQuestion305CompatibleFortTransversalGap",
+  "reviewer_operation": "site-review-cxRIWLKSBnvY8LgOAQl5-TxvQcgxVbm-bvb-KjDtLng",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the same existential strict inequality as the paragraph after Corollary 5.8 on page 14 of arXiv:2611.01102v1. The preprint attributes it to [11, Question 3.05 and discussion], with the article identity on page 22. Section 2 supplies the finite simple graph context, real matrix class, nonempty forts, ordinary elimination compatibility and the two attained extrema in N and T. The real adjacency matrix supplies an admissible matrix and |V| bounds the nullities, so their maximum is attained. The entire vertex set meets every nonempty fort, so finite subsets give an attained minimum transversal. A maximizing compatible family exists by finiteness. Thus a strict gap supplies one family beating every matrix and every hitting set, while taking an attaining matrix and a minimum hitting set for a Lean witness yields N(G) < τ(C) ≤ T(G). The empty case cannot witness the inequality. The preprint derives a criterion after Corollary 5.8 and demonstrates one nonrealizable maximizing family in Example 5.10. The existence proof used here is the independent seventeen-vertex TrureTuring construction.",
+  "source_digest": "30909a4404300164f49d043de1e58d9060456b8b39a6895cdfb963ed59785d22",
+  "target_id": "proposition"
+}
