@@ -24,6 +24,30 @@
           "value": "判定兼容堡集合的横截数所给出的上界，能否严格超过具有指定图支撑的实矩阵所能达到的最大零度。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph and empty collection cannot witness the strict comparison because the empty transversal has size zero. A singleton family is compatible, and disconnected graphs and isolated vertices are permitted.",
+        "correspondence": {
+          "conclusion": "There is a graph with strictly smaller combinatorially symmetric maximum nullity than fort transversal number. In Lean one compatible collection witnesses this inequality against every pattern matrix and every transversal.",
+          "correspondence": "A finite vertex set permits a maximum nullity, since the allowed matrices include the real adjacency matrix and their nullities are integers bounded by the vertex count. The full vertex set hits all nonempty forts, so every admissible collection has an attained transversal minimum. The compatible families form a finite set and a maximum exists, with the full-set singleton family available on every nonempty graph. If N(G) < T(G), choose a maximizing C and bound every matrix nullity by N(G) and every transversal size below by τ(C). Conversely, take a maximizing matrix and minimum transversal for the Lean witness C to get N(G) < τ(C) ≤ T(G).",
+          "definitions": "Section 2 defines CSym(G) and N(G) on p. 3, forts and transversal number on p. 3, compatibility on p. 5 after Definition 2.6(3), and T(G) in equation (2.3) on p. 6.",
+          "hypotheses": "A finite simple undirected graph is chosen. The chosen family consists of nonempty forts satisfying the elimination axiom, while each tested matrix and subset has the stated pattern or hitting property.",
+          "reviewer": "site-review-cxRIWLKSBnvY8LgOAQl5-TxvQcgxVbm-bvb-KjDtLng",
+          "scope": "This is the existence question explicitly restated from Furst et al. in the named preprint. Its target covers all finite simple graph candidates, unrestricted real diagonal entries and ordinary compatible collections of forts.",
+          "source_statement": "ArXiv:2611.01102v1, §5, printed and PDF p. 14, paragraph immediately following the proof of Corollary 5.8, asks whether there exists a graph G with N(G) < T(G) and identifies [11, Question 3.05 and discussion]."
+        },
+        "dependencies": "The correspondence uses §2 and the paragraph after Corollary 5.8. The Lean target uses finite types, simple graphs, finite sets, real square matrices and kernel dimension. The pinned proof uses the construction BinaryDotProductGap.strict_gap.",
+        "domains": "Finite vertex types, simple graphs, square real matrices indexed by vertices, finite sets of vertices, and finite families of such sets.",
+        "evidence": {
+          "audit_sha256": "5c88af00b4aab66cc7a695eb027f89a9aa8d6025d469930730ff66fe45a216eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45b3340041e35a3098aa33f2f84bdc9844549433fd6b66b95e11c246e6f29d7d"
+        },
+        "nonvacuity": "Real adjacency matrices satisfy the exact pattern on every graph. The full vertex set is a transversal whenever all chosen forts are nonempty. These facts prevent either antecedent of the universal comparison from becoming vacuous.",
+        "preparer": "site-publication-3c8fb5ce156a1bb7d132614c7e365a500ca9865d",
+        "reviewer": "site-review-cxRIWLKSBnvY8LgOAQl5-TxvQcgxVbm-bvb-KjDtLng",
+        "source_sha256": "30909a4404300164f49d043de1e58d9060456b8b39a6895cdfb963ed59785d22",
+        "target_digest": "8281771adc4e8d46e05e0984efa3d31cbdee0d97f55cb0b47314d85d72d1bb7a"
+      },
       "source": {
         "authors": [
           "Veronika Furst",
@@ -37,7 +61,7 @@
         "revision": "3c8fb5ce156a1bb7d132614c7e365a500ca9865d",
         "sha256": "30909a4404300164f49d043de1e58d9060456b8b39a6895cdfb963ed59785d22"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8281771adc4e8d46e05e0984efa3d31cbdee0d97f55cb0b47314d85d72d1bb7a"
     }
   }
