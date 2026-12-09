@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-092705-BB10-FurstEtAlQuestion305CompatibleFortTransversalGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite simple graph $G$ whose combinatorially symmetric maximum nullity $N(G)$ is strictly smaller than its fort transversal number $T(G)$?",
+          "title": "Furst et al.’s Question 3.05 on a Strict Gap Between Maximum Nullity and the Fort Transversal Number",
+          "value": "Determines whether compatible fort collections can give a strictly larger transversal bound than the nullity attainable by real matrices with the prescribed graph pattern."
+        },
+        "zh": {
+          "statement": "是否存在有限简单图 $G$，使其组合对称最大零度 $N(G)$ 严格小于堡横截数 $T(G)$？",
+          "title": "Furst 等人的最大零度与堡横截数严格差距问题（问题 3.05）",
+          "value": "判定兼容堡集合的横截数所给出的上界，能否严格超过具有指定图支撑的实矩阵所能达到的最大零度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Veronika Furst",
+          "John Hutchens",
+          "Lon Mitchell",
+          "Yaqi Zhang"
+        ],
+        "locator": "Furst et al., Question 3.05, as restated in Deaett et al., arXiv:2611.01102v1, §5, p. 14, paragraph after Corollary 5.8",
+        "path": "README.md",
+        "prior_credit": "Furst, Hutchens, Mitchell, and Zhang posed the question. Deaett, Furst, Hutchens, and Mitchell give a criterion for strictness after Corollary 5.8. Their Example 5.10 exhibits a maximizing collection that cannot be realized by a single real graph-pattern matrix. Barioli et al. give the Fano-complement rank bounds used to compare the problem with prior work. The pinned TrureTuring declaration proves the strict inequality on a seventeen-vertex graph.",
+        "revision": "3c8fb5ce156a1bb7d132614c7e365a500ca9865d",
+        "sha256": "30909a4404300164f49d043de1e58d9060456b8b39a6895cdfb963ed59785d22"
+      },
+      "state": "preparing",
+      "target_digest": "8281771adc4e8d46e05e0984efa3d31cbdee0d97f55cb0b47314d85d72d1bb7a"
+    }
+  }
 }
