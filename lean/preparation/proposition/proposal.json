@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $G$ with no connectivity assumption",
+      "id": "finite-simple-graph",
+      "lean_fragment": "  ∃ (V : Type) (vertexFintype : Fintype V),\n    letI : Fintype V := vertexFintype\n    ∃ (G : SimpleGraph V) (C : Finset (Finset V)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G$ with no connectivity assumption, let $\\operatorname{CSym}(G)$ be the real matrices indexed by $V(G)$ such that $a_{ij}\\ne 0$ if and only if $i$ and $j$ are adjacent, for every ordered pair $i\\ne j$. The diagonal is arbitrary, and the entries $a_{ij}$ and $a_{ji}$ may differ. Set $N(G)=\\max_{A\\in\\operatorname{CSym}(G)}\\dim_{\\mathbb R}\\ker A$.",
+      "id": "real-exact-pattern",
+      "lean_fragment": "def CompatibleFortGap.HasGraphPattern {V : Type} (G : SimpleGraph V)\n    (A : Matrix V V ℝ) : Prop :=\n  ∀ i j, i ≠ j → (A i j ≠ 0 ↔ G.Adj i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fort is a nonempty vertex set $F$ such that $|N_G(v)\\cap F|\\ne 1$ for every $v\\notin F$, where $N_G(v)$ is the open neighborhood of $v$.",
+      "id": "fort-membership",
+      "lean_fragment": "def CompatibleFortGap.IsFort {V : Type} (G : SimpleGraph V) (F : Finset V) : Prop :=\n  F.Nonempty ∧ ∀ x ∉ F, ¬ ∃! y, y ∈ F ∧ G.Adj x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A collection $\\mathcal C$ of forts is compatible if for each distinct $F_1,F_2\\in\\mathcal C$ and each $x\\in F_1\\cap F_2$, there is $F_3\\in\\mathcal C$ with $F_3\\subseteq(F_1\\cup F_2)\\setminus\\{x\\}$.",
+      "id": "compatibility",
+      "lean_fragment": "def CompatibleFortGap.IsCompatible {V : Type} (C : Finset (Finset V)) : Prop :=\n  ∀ F₁ ∈ C, ∀ F₂ ∈ C, F₁ ≠ F₂ → ∀ x ∈ F₁, x ∈ F₂ →\n    ∃ F₃ ∈ C, ∀ y ∈ F₃, y ≠ x ∧ (y ∈ F₁ ∨ y ∈ F₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A transversal of $\\mathcal C$ is a vertex set meeting every member. Let $\\tau(\\mathcal C)$ be its minimum size, and let $T(G)=\\max_{\\mathcal C}\\tau(\\mathcal C)$ over compatible collections of forts of $G$.",
+      "id": "transversal",
+      "lean_fragment": "        (∀ F ∈ C, ∃ x, x ∈ H ∧ x ∈ F) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite simple graph $G$ whose combinatorially symmetric maximum nullity $N(G)$ is strictly smaller than its fort transversal number $T(G)$?",
+      "id": "strict-nullity-gap",
+      "lean_fragment": "      ∀ (A : Matrix V V ℝ) (H : Finset V),\n        CompatibleFortGap.HasGraphPattern G A →\n        (∀ F ∈ C, ∃ x, x ∈ H ∧ x ∈ F) →\n        Module.finrank ℝ (LinearMap.ker A.mulVecLin) < H.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3c8fb5ce156a1bb7d132614c7e365a500ca9865d",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for one finite simple graph and one compatible fort collection whose smallest transversal is larger than every real graph-pattern nullity.",
+      "credit": "Furst, Hutchens, Mitchell and Zhang posed the existence question cited as Question 3.05. Deaett, Furst, Hutchens and Mitchell restate it after Corollary 5.8 in arXiv:2611.01102v1. The pinned TrureTuring declaration proves it via a seventeen-vertex graph.",
+      "motivation": "A compatible collection of forts gives a bound on the nullity of real matrices with the graph pattern. The question asks whether the largest such bound can be strictly greater than the largest nullity.",
+      "statement": "Does there exist a finite simple graph $G$ whose combinatorially symmetric maximum nullity $N(G)$ is strictly smaller than its fort transversal number $T(G)$?",
+      "title": "Furst et al.’s Question 3.05 on a Strict Gap Between Maximum Nullity and the Fort Transversal Number"
+    },
+    "zh": {
+      "contribution": "命题要求同一个有限简单图及其一个兼容堡集合，使该集合的任意横截集都大于任意实图模式矩阵的核维数。",
+      "credit": "Furst、Hutchens、Mitchell 与 Zhang 提出问题 3.05 所涉的存在性问题。Deaett、Furst、Hutchens 与 Mitchell 在 arXiv:2611.01102v1 推论 5.8 后重述。固定的 TrureTuring 声明给出十七顶点见证。",
+      "motivation": "兼容堡集合的最大横截数是组合对称最大零度的上界。此题询问该上界在某个有限简单图上是否严格。",
+      "statement": "是否存在有限简单图 $G$，使其组合对称最大零度 $N(G)$ 严格小于堡横截数 $T(G)$？",
+      "title": "Furst 等人的最大零度与堡横截数严格差距问题（问题 3.05）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-092705-BB10-FurstEtAlQuestion305CompatibleFortTransversalGap",
+  "review_scope": {
+    "boundary_cases": "The empty graph and empty collection cannot witness the strict comparison because the empty transversal has size zero. A singleton family is compatible, and disconnected graphs and isolated vertices are permitted.",
+    "correspondence": {
+      "conclusion": "There is a graph with strictly smaller combinatorially symmetric maximum nullity than fort transversal number. In Lean one compatible collection witnesses this inequality against every pattern matrix and every transversal.",
+      "correspondence": "A finite vertex set permits a maximum nullity, since the allowed matrices include the real adjacency matrix and their nullities are integers bounded by the vertex count. The full vertex set hits all nonempty forts, so every admissible collection has an attained transversal minimum. The compatible families form a finite set and a maximum exists, with the full-set singleton family available on every nonempty graph. If N(G) < T(G), choose a maximizing C and bound every matrix nullity by N(G) and every transversal size below by τ(C). Conversely, take a maximizing matrix and minimum transversal for the Lean witness C to get N(G) < τ(C) ≤ T(G).",
+      "definitions": "Section 2 defines CSym(G) and N(G) on p. 3, forts and transversal number on p. 3, compatibility on p. 5 after Definition 2.6(3), and T(G) in equation (2.3) on p. 6.",
+      "hypotheses": "A finite simple undirected graph is chosen. The chosen family consists of nonempty forts satisfying the elimination axiom, while each tested matrix and subset has the stated pattern or hitting property.",
+      "reviewer": "site-review-cxRIWLKSBnvY8LgOAQl5-TxvQcgxVbm-bvb-KjDtLng",
+      "scope": "This is the existence question explicitly restated from Furst et al. in the named preprint. Its target covers all finite simple graph candidates, unrestricted real diagonal entries and ordinary compatible collections of forts.",
+      "source_statement": "ArXiv:2611.01102v1, §5, printed and PDF p. 14, paragraph immediately following the proof of Corollary 5.8, asks whether there exists a graph G with N(G) < T(G) and identifies [11, Question 3.05 and discussion]."
+    },
+    "dependencies": "The correspondence uses §2 and the paragraph after Corollary 5.8. The Lean target uses finite types, simple graphs, finite sets, real square matrices and kernel dimension. The pinned proof uses the construction BinaryDotProductGap.strict_gap.",
+    "domains": "Finite vertex types, simple graphs, square real matrices indexed by vertices, finite sets of vertices, and finite families of such sets.",
+    "nonvacuity": "Real adjacency matrices satisfy the exact pattern on every graph. The full vertex set is a transversal whenever all chosen forts are nonempty. These facts prevent either antecedent of the universal comparison from becoming vacuous.",
+    "preparer": "site-publication-3c8fb5ce156a1bb7d132614c7e365a500ca9865d",
+    "reviewer": "site-review-cxRIWLKSBnvY8LgOAQl5-TxvQcgxVbm-bvb-KjDtLng",
+    "source_sha256": "30909a4404300164f49d043de1e58d9060456b8b39a6895cdfb963ed59785d22",
+    "target_digest": "8281771adc4e8d46e05e0984efa3d31cbdee0d97f55cb0b47314d85d72d1bb7a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Veronika Furst",
+      "John Hutchens",
+      "Lon Mitchell",
+      "Yaqi Zhang"
+    ],
+    "locator": "Furst et al., Question 3.05, as restated in Deaett et al., arXiv:2611.01102v1, §5, p. 14, paragraph after Corollary 5.8",
+    "path": "README.md",
+    "prior_credit": "Furst, Hutchens, Mitchell, and Zhang posed the question. Deaett, Furst, Hutchens, and Mitchell give a criterion for strictness after Corollary 5.8. Their Example 5.10 exhibits a maximizing collection that cannot be realized by a single real graph-pattern matrix. Barioli et al. give the Fano-complement rank bounds used to compare the problem with prior work. The pinned TrureTuring declaration proves the strict inequality on a seventeen-vertex graph.",
+    "revision": "3c8fb5ce156a1bb7d132614c7e365a500ca9865d",
+    "sha256": "30909a4404300164f49d043de1e58d9060456b8b39a6895cdfb963ed59785d22"
+  },
+  "source_digest": "30909a4404300164f49d043de1e58d9060456b8b39a6895cdfb963ed59785d22",
+  "sources": {
+    "README.md": {
+      "sha256": "30909a4404300164f49d043de1e58d9060456b8b39a6895cdfb963ed59785d22"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Data.Real.Basic\nimport Mathlib.LinearAlgebra.Matrix.Rank\n\n/-- A fort is nonempty, and no outside vertex has a unique neighbor in it. -/\ndef CompatibleFortGap.IsFort {V : Type} (G : SimpleGraph V) (F : Finset V) : Prop :=\n  F.Nonempty ∧ ∀ x ∉ F, ¬ ∃! y, y ∈ F ∧ G.Adj x y\n\n/-- Compatibility is elimination of any common vertex from two distinct members. -/\ndef CompatibleFortGap.IsCompatible {V : Type} (C : Finset (Finset V)) : Prop :=\n  ∀ F₁ ∈ C, ∀ F₂ ∈ C, F₁ ≠ F₂ → ∀ x ∈ F₁, x ∈ F₂ →\n    ∃ F₃ ∈ C, ∀ y ∈ F₃, y ≠ x ∧ (y ∈ F₁ ∨ y ∈ F₂)\n\n/-- The graph prescribes the support of each ordered off-diagonal entry. -/\ndef CompatibleFortGap.HasGraphPattern {V : Type} (G : SimpleGraph V)\n    (A : Matrix V V ℝ) : Prop :=\n  ∀ i j, i ≠ j → (A i j ≠ 0 ↔ G.Adj i j)\n\n/-- On some finite simple graph, a compatible fort collection has transversal\nnumber strictly greater than every real graph-pattern nullity. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (V : Type) (vertexFintype : Fintype V),\n    letI : Fintype V := vertexFintype\n    ∃ (G : SimpleGraph V) (C : Finset (Finset V)),\n      (∀ F ∈ C, CompatibleFortGap.IsFort G F) ∧ CompatibleFortGap.IsCompatible C ∧\n      ∀ (A : Matrix V V ℝ) (H : Finset V),\n        CompatibleFortGap.HasGraphPattern G A →\n        (∀ F ∈ C, ∃ x, x ∈ H ∧ x ∈ F) →\n        Module.finrank ℝ (LinearMap.ker A.mulVecLin) < H.card\n",
+    "state": "preparing",
+    "target_digest": "8281771adc4e8d46e05e0984efa3d31cbdee0d97f55cb0b47314d85d72d1bb7a"
+  },
+  "target_id": "proposition"
+}
