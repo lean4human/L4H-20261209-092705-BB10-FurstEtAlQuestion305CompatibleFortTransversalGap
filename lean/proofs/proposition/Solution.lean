@@ -27,12 +27,11 @@ theorem wishpool_solution : wishpool_target_prop := by
     · rintro rfl
       exact ⟨hy.2, hy.1⟩
   · intro F₁ h₁ F₂ h₂ hne x hx₁ hx₂
-    obtain ⟨F₃, h₃, hSub⟩ :=
-      hCompatible.2 F₁ h₁ F₂ h₂ hne x (Finset.mem_inter.mpr ⟨hx₁, hx₂⟩)
+    obtain ⟨F₃, h₃, hSub⟩ := hCompatible.2 F₁ h₁ F₂ h₂ hne x (by
+      simpa only [Finset.mem_inter] using And.intro hx₁ hx₂)
     refine ⟨F₃, h₃, ?_⟩
     intro y hy
-    obtain ⟨hyne, hyunion⟩ := Finset.mem_erase.mp (hSub hy)
-    exact ⟨hyne, Finset.mem_union.mp hyunion⟩
+    simpa only [Finset.mem_erase, Finset.mem_union] using hSub hy
   · intro A H hA hH
     apply hGap A H (fun i j hij => hA i j hij)
     intro F hF
